@@ -21,6 +21,10 @@ On December 25, 2026, Solana edgenet finalized a native v2 transfer at slot 1,00
 
 [Read the report](experiments/003-solana-edgenet-multi-signer/README.md) · [Verify the signatures](experiments/003-solana-edgenet-multi-signer/VERIFICATION.md) · [Inspect the evidence](experiments/003-solana-edgenet-multi-signer/evidence/) · [View the transaction](https://explorer.solana.com/tx/2c516f02a883232a084c8132fdd8b76b3a8ac90b8d8065aa8852948c1929f237?cluster=edgenet)
 
+On December 27, 2026, Solana edgenet finalized a native v2 SPL Token TransferChecked at slot 1,945,301. One ML-DSA-44 typed signer authorized the transfer and paid the fee. The transaction moved one disposable test token, with the signing process reported as two-party threshold ML-DSA-44. The initial mint and account preparation were separate, legacy-signed operations.
+
+[Read the report](experiments/004-solana-edgenet-spl-transfer/README.md) · [Verify the result](experiments/004-solana-edgenet-spl-transfer/VERIFICATION.md) · [Inspect the evidence](experiments/004-solana-edgenet-spl-transfer/evidence/) · [View the transaction](https://explorer.solana.com/tx/f28c07c9563da13574a9f3726e45690534e86b947890a2e81bc88f52d708d239?cluster=edgenet)
+
 ## Research areas
 
 - Threshold ML-DSA-44 signing.
