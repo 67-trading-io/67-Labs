@@ -3,9 +3,9 @@ Copyright (c) 2026 Kong Solutions EDPK
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# 67 Labs — Post-Quantum Cryptography & Blockchain Research
+# 67 Research — Post-Quantum Cryptography & Blockchain Research
 
-67 Labs studies how post-quantum signatures can be used in wallets and blockchain transactions. The work covers threshold ML-DSA signing, key derivation and wallet recovery standards, native post-quantum transactions on public networks, and formal verification of cryptographic protocols.
+67 Research studies how post-quantum signatures can be used in wallets and blockchain transactions. The work covers threshold ML-DSA signing, key derivation and wallet recovery standards, native post-quantum transactions on public networks, and formal verification of cryptographic protocols.
 
 One question runs through the work: can several participants jointly produce a standard ML-DSA signature without any one of them reconstructing the complete private signing key?
 
