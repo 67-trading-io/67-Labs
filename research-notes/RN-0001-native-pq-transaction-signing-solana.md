@@ -5,15 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 # Native Post-Quantum Transaction Signing on Solana: Experimental Evidence from Solana Edgenet
 
-67 Post-Quantum Research · Research Note 01 (RN-0001) · **PUBLICATION CANDIDATE r2 — NOT yet cleared for publication**
+67 Post-Quantum Research · Research Note 01 (RN-0001) · December 31, 2026
 
-> Public candidate version. The internal signer construction — process topology, distributed
-> key-generation mechanics, signing-protocol messages, protocol-byte counters, and private-build
-> fingerprints — is deliberately omitted (review correction R1/R4); it lives in the internal
-> technical version only. This file reports only what is publicly verifiable from the transaction
-> and its on-chain record. Clearance still pending: re-check of every claim against primary
-> evidence, IP review, and a separate, explicit publication decision. Based solely on experiment
-> 67-PQ-EXP-001.
+> This note describes EXP-001 using its public transaction and RPC records. The reported
+> two-party origin comes from internal execution records; the public signature does not attest
+> to the signing process. The signer construction and private build artifacts are omitted.
 
 ---
 
@@ -236,8 +232,8 @@ balances. An online mode (`verify.py --online`) uses only `getGenesisHash`, `get
 Per the experiment's internal run records, a distributed, non-reconstructing 2-of-2 threshold
 ML-DSA-44 signer authorized and paid for a native Solana TxV2 transaction that the live edgenet
 cluster finalized, with no Ed25519 signature involved and no on-chain verification program. This
-establishes native interoperability between a standardized post-quantum threshold signer and
-Solana's typed-signer transaction format, together with concrete measurements (3,898-byte
+establishes interoperability between an experimental threshold signer producing a standardized
+ML-DSA-44 signature and this edgenet client's typed-signer transaction format, together with concrete measurements (3,898-byte
 transaction, 150 compute units, 5,000-lamport fee). It does **not** establish the security of the
 threshold protocol, which remains the subject of separate formal work. Documenting this
 already-performed experiment does not depend on the completion of that formal work, provided — as
