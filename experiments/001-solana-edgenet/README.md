@@ -25,7 +25,7 @@ Our earlier local tests used a custom authorization envelope. For this experimen
 
 The experimental two-party signer produced a 1,312-byte ML-DSA-44 public key, which determined the fee payer address. The internal two-party construction is not disclosed in this package.
 
-We derived the payer’s program-derived address (PDA) under the System Program using the UTF-8 bytes of `typed-signer`, the scheme byte `0x01` and the SHA-256 digest of the public key. The canonical bump was 255. Both processes used the raw 32-byte payer address as the FIPS 204 signing context.
+We derived the payer’s program-derived address (PDA) under the System Program using the UTF-8 bytes of `typed-signer`, the scheme byte `0x01` and the SHA-256 digest of the public key. The canonical bump was 255. The raw 32-byte payer address was used as the FIPS 204 signing context.
 
 The driver obtained 10,000,000 test lamports from the edgenet faucet and fetched a recent blockhash. The signer produced the signature over the same 164-byte message. Internal protocol traffic is not reported here.
 
