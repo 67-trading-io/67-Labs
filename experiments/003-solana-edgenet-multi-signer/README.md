@@ -29,11 +29,11 @@ This extends [67-PQ-EXP-001](../001-solana-edgenet/README.md). There, one thresh
 | | Fee payer | Transfer authority |
 | --- | --- | --- |
 | Signing method | standard ML-DSA-44, one key | 2-of-2 threshold ML-DSA-44 |
-| Private key | held by the driver process | split between two processes, U and S |
+| Private key | held by the driver process | two-party threshold; neither party holds the complete key |
 | Address | `6zo1QEZY9XGkAhBF9kC4qKK4Pfeb2AbN7aPpGuD7ThF9` | `Dj2JMgK45NaQWUkSjZBBWzZYf4eknjjvDbWzfv5WyF8B` |
 | Signature | 2,420 bytes | 2,420 bytes |
 
-**Threshold key.** The user process (U) launched the server process (S) on the same host, as in EXP-001. They ran distributed key generation over inherited pipes, and each retained its own share.
+**Threshold key.** The transfer authority key is an experimental two-party threshold ML-DSA-44 key; neither party holds the complete key. The internal two-party construction is not disclosed in this package.
 
 **Standalone key.** The driver generated the standalone ML-DSA-44 key itself, from 32 bytes read from the operating system's random source.
 
@@ -46,9 +46,9 @@ This extends [67-PQ-EXP-001](../001-solana-edgenet/README.md). There, one thresh
 - one transfer instruction from the transfer authority;
 - explicit limits of 100,000 compute units and 1,048,576 bytes of loaded account data.
 
-**Signing.** U and S jointly signed the message, with the transfer authority's 32-byte address as the FIPS 204 context string. The run evaluated 12 candidate lanes and took 267 ms, and U recorded 70,348 outgoing protocol bytes. The standalone signer signed the same bytes with its own address as context, in 1.7 ms.
+**Signing.** The threshold signer produced the signature over the message, with the transfer authority's 32-byte address as the FIPS 204 context string. The standalone signer signed the same bytes with its own address as context. Internal protocol traffic and timings are not reported here.
 
-**Checks before sending.** Before submission, the driver verified both signatures with our implementation and with the independent RustCrypto `ml-dsa` 0.1.2 verifier. The processes exited after signing. Both keys were disposable. The verifier needs only public data.
+**Checks before sending.** Before submission, the driver verified both signatures with our implementation and with the independent RustCrypto `ml-dsa` 0.1.2 verifier. The experiment used ephemeral keys discarded after signing. The verifier needs only public data.
 
 ## What the validator received
 
@@ -121,7 +121,7 @@ The record for this run contains:
 
 The record cannot rule out submissions outside the capture.
 
-An earlier run on the same day used fresh disposable keys and only simulated. Its result was the same, and it submitted nothing.
+An earlier run on the same day used fresh ephemeral keys and only simulated. Its result was the same, and it submitted nothing.
 
 **History queries.** Our first history queries requested transaction version 1 and were refused for version 2. We repeated them with version 2 support. All requests are in the run record. The selected calls are in [rpc.json](evidence/rpc.json).
 
@@ -138,16 +138,13 @@ An earlier run on the same day used fresh disposable keys and only simulated. It
 | Are both signatures valid for this exact transfer? | Reconstruct the message, derive both addresses and verify both ML-DSA-44 signatures offline. |
 | Did edgenet require and accept both signers? | The message declares two required signers, and edgenet charged the fee for two signatures. The saved responses show a finalized transaction with no error. They are records from the public RPC endpoint. |
 | Were altered transactions refused? | The saved simulation responses for the six variants. |
-| Did U and S jointly produce the threshold signature? | The process description and counters are our observations. The package contains no independent process attestation and no signing implementation. |
+| Did two parties jointly produce the threshold signature? | The two-party origin is our own observation. The package contains no independent process attestation and no signing implementation. |
 | Is the threshold protocol secure? | Not shown by this experiment. A one-run interoperability test does not establish unforgeability or key privacy against a malicious participant. That analysis is in progress. |
 
 ## Implementation and references
 
-The signing build used Rust 1.100.1. We recorded the following identifiers for provenance. The signing source and executable are private.
+The signing source and executable are private and are not part of this package.
 
-- Signer library revision `34c517c02bb3baeed1922de3bc82e07b46fe8f85`, with source files unchanged from that revision.
-- Experiment driver source SHA-256 `13aaf0b1c9ad30ab744872a1edcd3375c0dcac3504fda159cd6aa60e63c7e2c5`. The driver is not committed.
-- Driver executable SHA-256 `6f77c8db9f1996093b366577715f443eebb84c140457aef5a86c3a70d3d793aa`.
 - [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) defines ML-DSA. Our threshold protocol is experimental.
-- [SIMD-0759](https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md) specifies typed signers and extends the SIMD-0385 message layout.
+- The proposed [SIMD-0759](https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md) proposes typed transaction signers extending the SIMD-0385 message layout; it is a proposal, not an adopted standard. This experiment relied on the experimental edgenet client's acceptance of typed ML-DSA-44 signers, which is not a Solana mainnet capability.
 - [Solana Foundation overview of post-quantum transaction signing](https://solana.com/upgrades/post-quantum-transaction-signing)

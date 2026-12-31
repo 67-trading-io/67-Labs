@@ -20,7 +20,7 @@ The mint and token accounts were prepared separately with a legacy transaction u
 | Slot | 1,945,301 |
 | Transaction version | 2 |
 | Signatures in transaction | 1 ML-DSA-44 |
-| Message / wire size | 228 / 3,962 bytes |
+| Message / wire size | 228 (declared) / 3,962 (verified) bytes |
 | Execution status | Finalized; no execution error |
 | Fee | 5,000 lamports (0.000005 SOL) |
 | Compute units consumed | 105 |
@@ -29,7 +29,7 @@ The mint and token accounts were prepared separately with a legacy transaction u
 | Source balance | 10 → 9 |
 | Destination balance | 0 → 1 |
 
-The compute units are execution metadata, not a measure of the off-chain threshold signing cost.
+The compute units are execution metadata, not a measure of the off-chain threshold signing cost. The 228-byte message length is the value we declare: the public record stores only the message's SHA-256, so a reader can independently confirm the 3,962-byte wire transaction and the message digest, but not the message length itself.
 
 ## Public verification
 
