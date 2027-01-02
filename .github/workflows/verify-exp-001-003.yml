@@ -1,0 +1,29 @@
+name: Verify EXP-001 and EXP-003
+on:
+  pull_request:
+    paths:
+      - 'experiments/001-solana-edgenet/**'
+      - 'experiments/003-solana-edgenet-multi-signer/**'
+      - 'research-notes/**'
+      - '.github/workflows/verify-exp-001-003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment: [001-solana-edgenet, 003-solana-edgenet-multi-signer]
+    defaults:
+      run:
+        working-directory: experiments/${{ matrix.experiment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python verify.py
+      - run: python -m unittest -v
