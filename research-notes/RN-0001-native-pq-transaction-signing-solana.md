@@ -183,8 +183,9 @@ This is a single interoperability experiment on a test cluster. The following li
 
 - **A valid signature does not establish two-party production.** The 2-of-2 origin of the signature
   is an observation from our implementation and run records. The published evidence contains **no**
-  independent attestation of the signing process and **no** signing implementation. A standard
-  ML-DSA-44 signature is indistinguishable, to a verifier, from one produced by a single key.
+  independent attestation of the signing process and **no** signing implementation. A valid
+  ML-DSA-44 signature does not, by itself, establish whether it was produced by a single signer
+  or by multiple participants in a threshold protocol.
 - **No security claim about the threshold protocol.** This note does **not** prove, and must not be
   read as evidence for, the security of the 2-of-2 construction — not EUF-CMA unforgeability, not
   share secrecy / key privacy, and not any recovery property. Those are the subject of separate,
@@ -212,14 +213,22 @@ include the serialized transaction (`transaction.bin`, 3,898 B), the signed mess
 and block records (`rpc.json`, `block.json`), and a SHA-256 manifest (`evidence/SHA256SUMS`). The
 signing source and executable are **not** published.
 
-To verify offline (Python 3.12, pinned dependencies):
+To verify offline (Python 3.12, pinned dependencies), from the repository root:
 
 ```sh
+cd experiments/001-solana-edgenet
 python3.12 -m venv .venv && . .venv/bin/activate
 python -m pip install -r requirements.txt
 python verify.py          # expects: PASS offline
 python -m unittest -v
 ```
+
+The experiment's public artifacts are linked directly:
+
+- [EXP-001 report and verifier](../experiments/001-solana-edgenet/README.md)
+- [EXP-001 offline verifier](../experiments/001-solana-edgenet/VERIFICATION.md)
+- [EXP-001 evidence](../experiments/001-solana-edgenet/evidence/)
+- [EXP-001 evidence manifest](../experiments/001-solana-edgenet/evidence/SHA256SUMS)
 
 The offline verifier checks the SHA-256 manifest; reconstructs the message; verifies the ML-DSA-44
 signature with the PDA address as context; recomputes the transaction ID as BLAKE3 over the ASCII
