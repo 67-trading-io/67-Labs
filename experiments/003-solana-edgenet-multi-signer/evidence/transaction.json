@@ -24,14 +24,5 @@
  "message_bytes": 196,
  "wire_bytes": 7664,
  "message_sha256": "c6197197ee7ff744690a5436ce9a5c583a021589997e9e7bb7b48fbcfac76a09",
- "wire_sha256": "caba178df948253ab0fc2b9e36bf84806457c50d423769ac05462c0055b7b8c3",
- "signing": {
-  "dkg_ms": 34.6,
-  "threshold_sign_ms": 267.0,
-  "threshold_candidate_lanes": 12,
-  "threshold_user_sent_bytes": 70348,
-  "standard_keygen_ms": 0.7,
-  "standard_sign_ms": 1.72,
-  "note": "single run on one host; U and S were two processes"
- }
+ "wire_sha256": "caba178df948253ab0fc2b9e36bf84806457c50d423769ac05462c0055b7b8c3"
 }

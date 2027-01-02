@@ -29,7 +29,7 @@ The mint and token accounts were prepared separately with a legacy transaction u
 | Source balance | 10 → 9 |
 | Destination balance | 0 → 1 |
 
-The compute units are execution metadata, not a measure of the off-chain threshold signing cost.
+The compute units are execution metadata, not a measure of the off-chain threshold signing cost. The public record contains the complete 3,962-byte wire transaction. Its single ML-DSA-44 typed-signature entry is 3,734 bytes (scheme and bump bytes, 1,312-byte public key, and 2,420-byte signature), leaving a 228-byte message. The public verifier also reconstructs that message and compares it byte-for-byte with the wire prefix.
 
 ## Public verification
 

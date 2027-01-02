@@ -72,7 +72,7 @@ curl -fsS https://edgenet.solana.com -H 'Content-Type: application/json' -d '{"j
 | [message.bin](evidence/message.bin) | The first 196 bytes, including the version byte |
 | [standard-public-key.bin](evidence/standard-public-key.bin), [standard-signature.bin](evidence/standard-signature.bin) | Fee payer: raw ML-DSA-44 public key and signature |
 | [threshold-public-key.bin](evidence/threshold-public-key.bin), [threshold-signature.bin](evidence/threshold-signature.bin) | Transfer authority: raw ML-DSA-44 public key and signature |
-| [transaction.json](evidence/transaction.json) | Addresses, amounts, hashes, both ID encodings and the signing counters |
+| [transaction.json](evidence/transaction.json) | Public transaction metadata: addresses, amounts, hashes and both ID encodings |
 | [rpc.json](evidence/rpc.json) | Selected RPC calls and responses from the run. `@transaction` stands for the Base64 encoding of transaction.bin. |
 | [block.json](evidence/block.json) | Block metadata and the transaction entry from getBlock |
 | [negative-simulations.json](evidence/negative-simulations.json), [negative/](evidence/negative/) | The six altered transactions and their simulation responses |
